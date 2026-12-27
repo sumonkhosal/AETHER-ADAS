@@ -1,0 +1,3 @@
+# CARLA server is a separate Unreal Engine 4.26 application, not a pip package.
+# Supported binary client interpreters: CPython 3.10, 3.11, 3.12 (x86-64).
+carla==0.9.16

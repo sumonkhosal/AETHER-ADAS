@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "f00_version": "0.1.0",
+  "research_enabled_default": false,
+  "execution_mode_default": "replay",
+  "environment_profile": "core-cpu",
+  "allow_implicit_network_downloads": false,
+  "sync_defaults": {
+    "camera_sync_tolerance_ns": 10000000,
+    "lidar_radar_sync_tolerance_ns": 30000000,
+    "max_observation_age_ns": 250000000,
+    "max_buffer_per_source": 32
+  },
+  "bev_grid_default": {
+    "x_min_m": -10.0,
+    "x_max_m": 50.0,
+    "y_min_m": -20.0,
+    "y_max_m": 20.0,
+    "resolution_m": 0.25,
+    "frame_id": "base_link"
+  },
+  "resource_budget_core_cpu": {
+    "max_ram_mb": 2048,
+    "max_vram_mb": 0,
+    "max_cpu_threads": 4,
+    "max_latency_ms": 50.0,
+    "requires_gpu": false,
+    "allow_network_downloads": false
+  },
+  "timeout_policy_default": {
+    "step_timeout_ns": 100000000,
+    "shutdown_timeout_ns": 2000000000,
+    "fail_closed_on_timeout": true
+  },
+  "safety_boundary": {
+    "physical_vehicle_actuation_allowed": false,
+    "can_bus_allowed": false,
+    "vlm_control_authority": "NONE",
+    "simulation_only_token_required": true,
+    "certified_safety_mechanism": false
+  }
+}

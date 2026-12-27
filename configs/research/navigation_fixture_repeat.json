@@ -1,0 +1,28 @@
+{
+  "evidence": "E1 kinematic simulation with independent noisy sensor fixtures; not CARLA or camera-driven navigation; separate seeds (same scenario families)",
+  "dt_s": 0.1,
+  "max_steps": 650,
+  "minimum_success_fraction": 0.9,
+  "max_cross_track_m": 1.0,
+  "goal_radius_m": 1.0,
+  "max_goal_speed_mps": 0.25,
+  "cases": [
+    "straight",
+    "curve",
+    "temporary_obstacle",
+    "pose_dropout"
+  ],
+  "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205
+  ],
+  "pose_std_m": 0.06,
+  "yaw_std_rad": 0.015,
+  "speed_std_mps": 0.08,
+  "gyro_std_radps": 0.015,
+  "clearance_std_m": 0.06,
+  "collision_radius_m": 2.0
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "module_id": "M08_surround_stitching_and_bev",
+  "bev_grid": {
+    "x_min_m": -10.0,
+    "x_max_m": 30.0,
+    "y_min_m": -20.0,
+    "y_max_m": 20.0,
+    "resolution_m": 0.5,
+    "frame_id": "base_link"
+  },
+  "sync": {
+    "max_skew_ns": 10000000,
+    "max_age_ns": 250000000
+  },
+  "height_and_occupancy": {
+    "z_min_m": -0.5,
+    "z_max_m": 3.5,
+    "ground_band_m": 0.18,
+    "obstacle_height_min_m": 0.22,
+    "shared_source_correlation": 0.5,
+    "unobserved_cell_state": "UNKNOWN_NEVER_FREE"
+  },
+  "future_learned_backends_preserved_unexecuted": [
+    "m08_bevformer",
+    "m08_bevfusion",
+    "m08_hybrid_learned_bev"
+  ]
+}

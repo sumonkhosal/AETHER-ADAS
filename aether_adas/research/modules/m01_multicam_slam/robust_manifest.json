@@ -1,0 +1,21 @@
+{
+  "module_id": "M01_ROBUST_ABLATIONS",
+  "version": "0.1.0-experimental",
+  "base": "MultiCameraSLAM",
+  "dependencies": [
+    "F00",
+    "M01_multicam_slam",
+    "numpy",
+    "scipy",
+    "opencv"
+  ],
+  "inputs": "same four-camera observation and optional semantic masks",
+  "outputs": "same map-pose estimate, no covariance",
+  "variants": [
+    "stereo_consistent",
+    "frequent_keyframe",
+    "background_priority"
+  ],
+  "validation": "background_priority original 3/3 and repeat 3/3 E1; other variants fail dynamic case; hybrid seed81 81/81; CARLA blocked",
+  "implementation_status": "optional research variants"
+}

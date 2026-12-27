@@ -1,0 +1,11 @@
+{
+  "status": "NOT_IMPORTED_NOT_RUN",
+  "scope": "Candidate Hannover to Braunschweig motorway corridor; not a surveyed digital twin",
+  "bbox_s_w_n_e": [52.20, 9.62, 52.48, 10.67],
+  "osm_way_types": ["motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link"],
+  "candidate_start_lat_lon": [52.3759, 9.7320],
+  "candidate_goal_lat_lon": [52.2689, 10.5268],
+  "notes": "Approximate city-center candidates; verify lane snapping, connectivity and route choice before launching a CARLA scenario. For first tests select short motorway segments with explicit start and goal waypoints. Actual map not available in the execution environment.",
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright",
+  "source": "https://overpass-api.de/api/interpreter"
+}

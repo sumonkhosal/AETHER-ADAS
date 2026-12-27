@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aether-adas.local/schemas/research/health_report_v1.schema.json",
+  "title": "AETHER ADAS 2.0 F00 HealthReport Payload v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "module_id",
+    "state",
+    "reasons",
+    "age_ns",
+    "recovery_attempts",
+    "failure_latched",
+    "last_good_key",
+    "counters",
+    "latency_p50_ms",
+    "latency_p95_ms",
+    "rss_mb"
+  ],
+  "properties": {
+    "module_id": { "type": "string", "minLength": 1 },
+    "state": { "enum": ["INIT", "OK", "DEGRADED", "LOST", "RECOVERING", "FAILED"] },
+    "reasons": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "age_ns": { "oneOf": [{ "type": "string", "pattern": "^[0-9]{1,19}$" }, { "type": "null" }] },
+    "recovery_attempts": { "type": "integer", "minimum": 0 },
+    "failure_latched": { "type": "boolean" },
+    "last_good_key": { "type": ["object", "null"] },
+    "counters": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+    "latency_p50_ms": { "type": ["number", "null"], "minimum": 0 },
+    "latency_p95_ms": { "type": ["number", "null"], "minimum": 0 },
+    "rss_mb": { "type": ["number", "null"], "minimum": 0 }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "frozen_before_execution": true,
+  "evidence_level": "E1_synthetic_verification",
+  "policy": "Pre-registered Phase 2 synthetic acceptance thresholds for M16, M07, M14, and M08. Never relax retrospectively merely to make failing experiments pass.",
+  "m16_trajectory": {
+    "se3_alignment_identity_max_err_m": 1e-9,
+    "se3_alignment_rot_max_err_deg": 1e-7,
+    "sim3_scale_recovery_max_abs_err": 1e-9,
+    "unaligned_metric_scale_detection_min_err_m": 0.5
+  },
+  "m07_calibration": {
+    "nominal_reprojection_rmse_max_px": 1.25,
+    "nominal_rotation_error_max_deg": 0.5,
+    "nominal_rotation_error_max_rad": 0.008726646259971648,
+    "nominal_translation_error_max_m": 0.025,
+    "nominal_focal_rel_error_max": 0.015,
+    "nominal_principal_point_error_max_px": 5.0,
+    "covariance_nees_mean_min": 2.5,
+    "covariance_nees_mean_max": 11.0,
+    "nominal_failure_rate_max": 0.0,
+    "degenerate_detection_rate_min": 1.0,
+    "runtime_p95_max_ms": 2000.0
+  },
+  "m14_metric_depth": {
+    "nominal_abs_rel_max": 0.03,
+    "nominal_rmse_max_m": 0.5,
+    "nominal_scale_bias_max": 0.03,
+    "nominal_scale_stability_std_max": 0.025,
+    "nominal_valid_pixel_coverage_min": 0.90,
+    "nominal_backprojection_error_max_m": 0.5,
+    "uncertainty_1sigma_coverage_min": 0.55,
+    "uncertainty_1sigma_coverage_max": 0.85,
+    "uncertainty_2sigma_coverage_min": 0.88,
+    "invalid_depth_detection_rate_min": 1.0,
+    "degenerate_anchor_rejection_rate_min": 1.0,
+    "runtime_p95_max_ms": 500.0
+  },
+  "m08_surround_bev": {
+    "ground_plane_projection_rmse_max_m": 0.05,
+    "metric_cell_position_error_max_m": 0.25,
+    "height_reconstruction_rmse_max_m": 0.15,
+    "visibility_coverage_min": 0.35,
+    "unobserved_misclassified_as_free_max": 0.0,
+    "occupancy_iou_min": 0.75,
+    "occupancy_f1_min": 0.85,
+    "camera_overlap_height_consistency_max_m": 0.20,
+    "fault_rejection_rate_min": 1.0,
+    "runtime_p95_max_ms": 500.0
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "evidence": "E1 closed-loop analytic ray-traced camera simulation; no CARLA",
+  "seed": 221, "dt_s": 0.2, "max_steps": 65, "route_length_m": 2.5,
+  "max_speed_mps": 0.5, "goal_radius_m": 0.6, "goal_speed_mps": 0.12,
+  "maximum_cross_track_m": 0.35, "minimum_pose_success_fraction": 0.9,
+  "max_pose_translation_m": 0.5, "max_pose_rotation_deg": 3.0,
+  "clearance_std_m": 0.04, "wheel_speed_std_mps": 0.02
+}

@@ -1,0 +1,11 @@
+{
+  "scope": "E1 analytic short stereo scenes only; no road-route or driving safety claims",
+  "pilot_seed_used_before_freeze": 42,
+  "frames_per_run": 12,
+  "nominal_cases": [{"seed": 101, "condition": "clear"},{"seed": 102, "condition": "dim"},{"seed": 103, "condition": "blur"},{"seed": 104, "condition": "clear"},{"seed": 105, "condition": "dim"},{"seed": 106, "condition": "blur"},{"seed": 107, "condition": "clear"},{"seed": 108, "condition": "dim"},{"seed": 109, "condition": "blur"},{"seed": 110, "condition": "clear"}],
+  "nominal_thresholds": {"depth_coverage_min": 0.55, "depth_absrel_max": 0.15, "pose_availability_min": 0.90, "pose_translation_rmse_max_m": 0.25, "bev_valid_fraction_min": 0.90, "unknown_cell_violations_max": 0, "p95_compute_ms_max": 200},
+  "fault_cases": [{"seed": 201, "condition": "blackout"},{"seed": 202, "condition": "blackout"},{"seed": 203, "condition": "blackout"}],
+  "fault_criteria": "at blackout onset and every later frame: invalid depth, no pose, no BEV; no silent stale reuse",
+  "success_rate_target": 0.90,
+  "notes": "Nominal case pass requires ALL nominal thresholds and every scheduled frame accounted for. Fault cases separate. Pilot run seed 42 used for debugging, not included. Straight route 0.99 m, static synthetic texture; deliberately not representative of a real trip. No target tuning after these cases."
+}

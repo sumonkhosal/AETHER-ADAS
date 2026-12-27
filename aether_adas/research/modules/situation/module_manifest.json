@@ -1,0 +1,23 @@
+{
+  "module_id": "M13_M17_M04_M06_INITIAL",
+  "version": "0.1.0-experimental",
+  "dependencies": [
+    "F00",
+    "M07",
+    "M09",
+    "M14",
+    "M01",
+    "numpy",
+    "scipy"
+  ],
+  "inputs": {
+    "observations": "same-frame stereo metric depth + detection + unvalidated map pose; optional independent fixture pose/speed/gyro with declared covariance"
+  },
+  "outputs": {
+    "tracks": "per-view map-frame surface points, nominal velocity/forecasts, covariance None if unknown",
+    "risk": "conditional fixture kernel; hybrid risk unavailable",
+    "ego": "planar local fixture state only"
+  },
+  "validation": "synthetic tracking, joint covariance analytic test; no actual calibrated fusion",
+  "implementation_status": "partial experimental baseline"
+}

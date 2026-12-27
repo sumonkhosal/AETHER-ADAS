@@ -1,0 +1,146 @@
+{
+  "schema": "aether.multicam.carla.matrix.v1",
+  "cases": [
+    {
+      "town": "Town01",
+      "seed": 1000,
+      "weather": "clear",
+      "traffic": 0,
+      "frames": 600
+    },
+    {
+      "town": "Town01",
+      "seed": 1001,
+      "weather": "clear",
+      "traffic": 8,
+      "frames": 600
+    },
+    {
+      "town": "Town01",
+      "seed": 1002,
+      "weather": "rain",
+      "traffic": 8,
+      "frames": 600
+    },
+    {
+      "town": "Town01",
+      "seed": 1003,
+      "weather": "fog",
+      "traffic": 8,
+      "frames": 600
+    },
+    {
+      "town": "Town01",
+      "seed": 1004,
+      "weather": "night",
+      "traffic": 8,
+      "frames": 600
+    },
+    {
+      "town": "Town03",
+      "seed": 1005,
+      "weather": "clear",
+      "traffic": 0,
+      "frames": 600
+    },
+    {
+      "town": "Town03",
+      "seed": 1006,
+      "weather": "clear",
+      "traffic": 8,
+      "frames": 600
+    },
+    {
+      "town": "Town03",
+      "seed": 1007,
+      "weather": "rain",
+      "traffic": 8,
+      "frames": 600
+    },
+    {
+      "town": "Town03",
+      "seed": 1008,
+      "weather": "fog",
+      "traffic": 8,
+      "frames": 600
+    },
+    {
+      "town": "Town03",
+      "seed": 1009,
+      "weather": "night",
+      "traffic": 8,
+      "frames": 600
+    },
+    {
+      "town": "Town04",
+      "seed": 1010,
+      "weather": "clear",
+      "traffic": 0,
+      "frames": 600
+    },
+    {
+      "town": "Town04",
+      "seed": 1011,
+      "weather": "clear",
+      "traffic": 8,
+      "frames": 600
+    },
+    {
+      "town": "Town04",
+      "seed": 1012,
+      "weather": "rain",
+      "traffic": 8,
+      "frames": 600
+    },
+    {
+      "town": "Town04",
+      "seed": 1013,
+      "weather": "fog",
+      "traffic": 8,
+      "frames": 600
+    },
+    {
+      "town": "Town04",
+      "seed": 1014,
+      "weather": "night",
+      "traffic": 8,
+      "frames": 600
+    },
+    {
+      "town": "Town05",
+      "seed": 1015,
+      "weather": "clear",
+      "traffic": 0,
+      "frames": 600
+    },
+    {
+      "town": "Town05",
+      "seed": 1016,
+      "weather": "clear",
+      "traffic": 8,
+      "frames": 600
+    },
+    {
+      "town": "Town05",
+      "seed": 1017,
+      "weather": "rain",
+      "traffic": 8,
+      "frames": 600
+    },
+    {
+      "town": "Town05",
+      "seed": 1018,
+      "weather": "fog",
+      "traffic": 8,
+      "frames": 600
+    },
+    {
+      "town": "Town05",
+      "seed": 1019,
+      "weather": "night",
+      "traffic": 8,
+      "frames": 600
+    }
+  ],
+  "note": "Proposed frozen initial simulator gate; 18/20 must pass, online coverage and errors; must separately verify a loop-revisit route. No actual CARLA results yet."
+}

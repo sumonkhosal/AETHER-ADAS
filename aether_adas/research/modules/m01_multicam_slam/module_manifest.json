@@ -1,0 +1,37 @@
+{
+  "module_number": "M01",
+  "name": "AETHER-SLAM four-camera visual SLAM",
+  "version": "0.3.0-v5",
+  "dependencies": [
+    "F00",
+    "M07 calibration conventions",
+    "M05 frame collector and map import",
+    "NumPy",
+    "SciPy",
+    "OpenCV"
+  ],
+  "input_contract": "Synchronized four calibrated rectified RGB cameras, integer seq and nanosecond timestamp, optional Boolean static-keep masks",
+  "output_contract": "T_map_camera_rig, F00 TransformEstimate (metric-unvalidated; covariance unavailable), state, diagnostics, sparse map",
+  "implementation_status": "research_baseline_executable; CARLA adapter live-unverified; no physical control",
+  "validation_status": {
+    "synthetic_pilot": true,
+    "synthetic_stress": "2/3",
+    "CARLA": "BLOCKED_NOT_EXECUTED",
+    "real_world": "NOT_VALIDATED"
+  },
+  "metrics": {
+    "nominal_passed": 20,
+    "nominal_total": 20,
+    "fault_passed": 3,
+    "fault_total": 3,
+    "stress_passed": 2,
+    "stress_total": 3,
+    "online_position_rmse_m_min": 0.010101716132933515,
+    "online_position_rmse_m_median": 0.022748440296542285,
+    "online_position_rmse_m_max": 0.05289417032034201,
+    "online_rotation_rmse_deg_median": 0.13643260492608444,
+    "corrected_position_rmse_m_median": 0.013254578074014013,
+    "median_p95_ms": 508.3791767998259,
+    "carla_success_rate": null
+  }
+}

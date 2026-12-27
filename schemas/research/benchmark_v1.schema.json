@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aether-adas.local/schemas/research/benchmark_v1.schema.json",
+  "title": "AETHER ADAS 2.0 M16 Benchmark Result v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "experiment_config",
+    "environment",
+    "status",
+    "evidence_level",
+    "scientifically_validated_real_world",
+    "sample_accounting",
+    "metrics",
+    "threshold_checks",
+    "latency",
+    "memory",
+    "failure_reasons",
+    "warnings"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "status": { "enum": ["PASSED", "FAILED", "INVALID", "ERROR", "SKIPPED"] },
+    "evidence_level": {
+      "enum": [
+        "E0_design_only",
+        "E1_synthetic_verification",
+        "E2_real_dataset_benchmark",
+        "E3_closed_loop_simulation"
+      ]
+    },
+    "scientifically_validated_real_world": { "type": "boolean" },
+    "experiment_config": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "experiment_id",
+        "module_id",
+        "dataset_id",
+        "sequence_id",
+        "seed",
+        "evidence_level",
+        "gt_provenance",
+        "thresholds_file",
+        "config_hash",
+        "parameters"
+      ],
+      "properties": {
+        "schema_version": { "const": "1.0" },
+        "experiment_id": { "type": "string", "minLength": 1 },
+        "module_id": { "type": "string", "minLength": 1 },
+        "dataset_id": { "type": "string", "minLength": 1 },
+        "sequence_id": { "type": "string", "minLength": 1 },
+        "seed": { "type": "integer", "minimum": 0 },
+        "evidence_level": { "type": "string", "minLength": 1 },
+        "gt_provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_id",
+            "independent_of_sut",
+            "synthetic",
+            "generator_version",
+            "calibration_id",
+            "description"
+          ],
+          "properties": {
+            "source_id": { "type": "string", "minLength": 1 },
+            "independent_of_sut": { "const": true },
+            "synthetic": { "type": "boolean" },
+            "generator_version": { "type": "string", "minLength": 1 },
+            "calibration_id": { "type": ["string", "null"] },
+            "description": { "type": "string", "minLength": 1 }
+          }
+        },
+        "thresholds_file": { "type": ["string", "null"] },
+        "config_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "parameters": { "type": "object" }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "platform",
+        "python_version",
+        "numpy_version",
+        "scipy_version",
+        "opencv_version",
+        "cpu_count",
+        "torch_loaded",
+        "lockfile_sha256"
+      ],
+      "properties": {
+        "platform": { "type": "string", "minLength": 1 },
+        "python_version": { "type": "string", "minLength": 1 },
+        "numpy_version": { "type": "string", "minLength": 1 },
+        "scipy_version": { "type": "string", "minLength": 1 },
+        "opencv_version": { "type": "string", "minLength": 1 },
+        "cpu_count": { "type": "integer", "minimum": 1 },
+        "torch_loaded": { "type": "boolean" },
+        "lockfile_sha256": { "type": ["string", "null"] }
+      }
+    },
+    "sample_accounting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_samples",
+        "success_count",
+        "failed_count",
+        "invalid_count",
+        "skipped_count",
+        "valid_sample_coverage",
+        "failure_rate"
+      ],
+      "properties": {
+        "total_samples": { "type": "integer", "minimum": 0 },
+        "success_count": { "type": "integer", "minimum": 0 },
+        "failed_count": { "type": "integer", "minimum": 0 },
+        "invalid_count": { "type": "integer", "minimum": 0 },
+        "skipped_count": { "type": "integer", "minimum": 0 },
+        "valid_sample_coverage": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "failure_rate": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": { "type": ["number", "string", "boolean", "null"] }
+    },
+    "threshold_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["metric_name", "observed", "comparator", "threshold", "passed"],
+        "properties": {
+          "metric_name": { "type": "string", "minLength": 1 },
+          "observed": { "type": ["number", "null"] },
+          "comparator": { "enum": ["<=", "<", ">=", ">", "=="] },
+          "threshold": { "type": "number" },
+          "passed": { "type": "boolean" }
+        }
+      }
+    },
+    "latency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["count", "mean_ms", "p50_ms", "p95_ms", "p99_ms", "max_ms"],
+      "properties": {
+        "count": { "type": "integer", "minimum": 0 },
+        "mean_ms": { "type": "number", "minimum": 0.0 },
+        "p50_ms": { "type": "number", "minimum": 0.0 },
+        "p95_ms": { "type": "number", "minimum": 0.0 },
+        "p99_ms": { "type": "number", "minimum": 0.0 },
+        "max_ms": { "type": "number", "minimum": 0.0 }
+      }
+    },
+    "memory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tracemalloc_peak_mb", "rss_before_mb", "rss_after_mb", "rss_delta_mb"],
+      "properties": {
+        "tracemalloc_peak_mb": { "type": "number", "minimum": 0.0 },
+        "rss_before_mb": { "type": ["number", "null"], "minimum": 0.0 },
+        "rss_after_mb": { "type": ["number", "null"], "minimum": 0.0 },
+        "rss_delta_mb": { "type": ["number", "null"] }
+      }
+    },
+    "failure_reasons": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}

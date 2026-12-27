@@ -1,0 +1,17 @@
+{
+  "module_id": "SIM_NAVIGATION_INITIAL",
+  "version": "0.1.0-experimental",
+  "dependencies": [
+    "F00 SimulationContext",
+    "situation",
+    "numpy",
+    "hybrid"
+  ],
+  "inputs": {
+    "route": "known fixture-map polyline",
+    "observation": "pose,yaw,speed,clearance,timestamp,validity"
+  },
+  "outputs": "sim-only mathematical command, no external actuators",
+  "validation": "20/20 development + 20/20 repeat kinematic fixture; one 25-frame visual fixture; CARLA untested",
+  "implementation_status": "partial; no global planning or CARLA control"
+}

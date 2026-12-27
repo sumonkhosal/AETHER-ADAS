@@ -1,0 +1,17 @@
+numpy
+opencv-python
+torch
+torchvision
+ultralytics
+transformers
+huggingface_hub
+safetensors
+fastapi
+uvicorn
+websockets
+python-multipart
+pywebview
+pydantic
+matplotlib
+Pillow
+tqdm

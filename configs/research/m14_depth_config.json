@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "module_id": "M14_metric_depth_foundation",
+  "supported_camera_models": ["none", "pinhole_radtan"],
+  "min_depth_m": 0.2,
+  "max_depth_m": 80.0,
+  "anchor_fit": {
+    "min_anchors": 32,
+    "min_tiles": 4,
+    "min_inverse_span_inv_m": 0.01,
+    "min_relative_span": 1e-6,
+    "inlier_rel_error": 0.12,
+    "min_inlier_fraction": 0.75,
+    "max_holdout_median_rel_err": 0.08,
+    "max_holdout_p90_rel_err": 0.20,
+    "max_condition_number": 100000.0,
+    "ransac_trials": 200,
+    "irls_iterations": 12,
+    "seed": 14
+  },
+  "legacy_gpu_fp16_note": "Legacy aether_adas/depth_engine.py loads HF Depth-Anything-V2-Small in torch.float16 on CUDA while M14 handover LegacyRelativeBackend passed use_fp16=False (FP32 tensor -> FP16 weights RuntimeError). GPU verification is explicitly deferred beyond Phase 2 core-cpu."
+}

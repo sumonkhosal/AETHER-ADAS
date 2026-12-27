@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aether-adas.local/schemas/research/research_snapshot_v1.schema.json",
+  "title": "AETHER ADAS 2.0 F00 ResearchSnapshot Payload v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "epoch",
+    "reference_time_ns",
+    "map_revision",
+    "result_keys",
+    "health_reports",
+    "capability_flags",
+    "omitted_reasons",
+    "legacy_display_separated"
+  ],
+  "properties": {
+    "run_id": { "type": "string", "minLength": 1 },
+    "epoch": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+    "reference_time_ns": { "type": "string", "pattern": "^-?[0-9]{1,19}$" },
+    "map_revision": { "type": ["integer", "null"], "minimum": 0 },
+    "result_keys": { "type": "array", "items": { "type": "object" } },
+    "health_reports": { "type": "array", "items": { "type": "object" } },
+    "capability_flags": { "type": "object", "additionalProperties": { "type": "boolean" } },
+    "omitted_reasons": { "type": "object", "additionalProperties": { "type": "string" } },
+    "legacy_display_separated": { "const": true }
+  }
+}

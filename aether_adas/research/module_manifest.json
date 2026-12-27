@@ -1,0 +1,77 @@
+{
+  "module_number": "F00",
+  "module_id": "F00_shared_engineering_foundation",
+  "name": "AETHER ADAS 2.0 Shared Engineering Foundation",
+  "version": "0.1.0",
+  "schema_version": "1.0",
+  "project": "AETHER ADAS 2.0",
+  "phase": "Phase 1 — F00 Core Implementation (Gate 1 Review)",
+  "development_mode": "strictly_local_no_git",
+  "ratified_adrs": [
+    "ADR-R001",
+    "ADR-R002",
+    "ADR-R003",
+    "ADR-R004",
+    "ADR-R005"
+  ],
+  "canonical_module_taxonomy": {
+    "foundation": ["F00", "I00"],
+    "delivered_research_modules": [
+      "M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08",
+      "M09", "M10", "M11", "M12", "M13", "M14", "M15"
+    ],
+    "gap_closure_modules": ["M16", "M17"],
+    "notes": "Hybrid and learned BEV perception preserved as an outstanding M08 capability (no M18)."
+  },
+  "runtime": {
+    "python": ">=3.11",
+    "tested_python": "3.12.10",
+    "environment_profile": "core-cpu",
+    "lockfile": "requirements-core-cpu.lock.txt",
+    "gpu_required": false,
+    "torch_imported_in_core": false,
+    "core_dependencies": [
+      "numpy==2.3.5",
+      "scipy==1.17.1",
+      "jsonschema==4.26.0"
+    ],
+    "test_dependencies": [
+      "pytest==9.2.0",
+      "hypothesis==6.170.34"
+    ]
+  },
+  "owned_paths": [
+    "aether_adas/research/__init__.py",
+    "aether_adas/research/module_manifest.json",
+    "aether_adas/research/core/",
+    "aether_adas/research/runtime/",
+    "schemas/research/",
+    "configs/research/f00_*",
+    "scripts/f00_verify_math.py",
+    "tests/research/foundation/"
+  ],
+  "capabilities": {
+    "shared_data_contracts": "implemented_and_schema_verified",
+    "coordinate_frames_and_se3": "implemented_and_numerically_verified",
+    "covariance_and_rodrigues_conversions": "implemented_and_mc_verified",
+    "int64_time_and_synchronizer": "implemented_and_unit_tested",
+    "health_fsm_with_failure_latching": "implemented_and_unit_tested",
+    "simulation_only_safety_boundary": "implemented_and_negative_tested",
+    "model_provenance_and_sha256_registry": "implemented_and_unit_tested",
+    "runtime_protocols_and_replay_scheduler": "implemented_and_unit_tested",
+    "m01_to_m17_integration": "out_of_scope_deferred_to_post_gate1",
+    "real_world_scientific_validation": "not_run_synthetic_e1_only"
+  },
+  "safety_scope": {
+    "physical_vehicle_actuation": false,
+    "can_bus_interfaces": false,
+    "vlm_control_authority": "NONE",
+    "certified_safety_mechanism": false,
+    "simulation_only_token_required": true
+  },
+  "original_repository": {
+    "archive": "original_repository/Perception-and-Situation-Understanding-for-AD-ADAS-systems-main (1).zip",
+    "sha256": "c9b206b4d69e8ff2100aaf6e176bfda11e3effcf29ea2e9f1601f999179a7a58",
+    "modified": false
+  }
+}

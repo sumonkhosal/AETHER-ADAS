@@ -1,0 +1,28 @@
+{
+  "schema": "aether.hybrid.profile.v1",
+  "detector": {
+    "backend": "native_yolov8n_coco",
+    "path": "models/yolov8n_aether.safetensors",
+    "sha256": "0f025691ba51729005d696f90cc0bbd27d41d582483426f97e312cda715af317",
+    "input_size": 320,
+    "confidence": 0.25,
+    "mode": "full",
+    "tile_size": 320
+  },
+  "depth": {
+    "backend": "depth_anything_v2_small_relative",
+    "path": "models/depth_anything_v2_vits.pth",
+    "sha256": "715fade13be8f229f8a70cc02066f656f2423a59effd0579197bbf57860e1378",
+    "input_size": 224,
+    "vendor_dir": "Depth-Anything-V2"
+  },
+  "strict_detector": true,
+  "use_anchored_bev": false,
+  "neural_stereo_check": true,
+  "mask_padding": 5,
+  "device": "cpu",
+  "cpu_threads": 2,
+  "notes": "Explicit owner approval flag required at runtime. Neural stereo check only rejects inconsistent measured landmarks when stereo anchoring passes. No inferred stereo correspondences. No real-vehicle commands.",
+  "enable_situation": true,
+  "slam_backend": "background_priority"
+}

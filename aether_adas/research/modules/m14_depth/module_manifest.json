@@ -1,0 +1,34 @@
+{
+  "module_number": "M14",
+  "module_id": "M14_metric_depth_foundation",
+  "name": "AETHER ADAS 2.0 Metric Depth Foundation & Scale Anchoring",
+  "version": "0.3.0",
+  "schema_version": "1.0",
+  "phase": "Phase 2 — Calibrated Perception Foundation",
+  "reconciled_from": "03_Extracted_Modules/AETHER_14_Metric_Depth_Final_Handover_v0.2.0",
+  "depends_on": ["F00", "M07"],
+  "runtime": {
+    "python": ">=3.11",
+    "tested_python": "3.12.10",
+    "environment_profile": "core-cpu",
+    "gpu_required": false,
+    "torch_imported": false,
+    "implicit_downloads_allowed": false
+  },
+  "supported_camera_models": ["none", "pinhole_radtan"],
+  "backends": {
+    "m14_cpu_synthetic_depth": "operational_cpu_test_backend",
+    "m14_cpu_anchored_depth": "operational_cpu_scale_shift_anchoring",
+    "m14_cpu_stereo_sgbm": "operational_cpu_stereo_baseline",
+    "m14_depth_anything_v2": "interface_preserved_not_operational_gpu_deferred_fp16_issue_documented",
+    "m14_metric3d_v2": "interface_preserved_not_operational_gpu_deferred"
+  },
+  "reconciled_defects": [
+    "Fixed K[1,0] vs K[0,1] skew validation bug via F00 validate_intrinsics_matrix",
+    "Added explicit AXIAL_M / RANGE_M / INVERSE_M / RELATIVE_INVERSE / RELATIVE_DEPTH / DISPLAY separation and converters",
+    "Replaced OLS-only IRLS init with deterministic RANSAC + Huber IRLS + SVD covariance to prevent far-range leverage breakdown",
+    "Enforced F00 MetricValidityGate & Provenance (blocks relative/unanchored depth from metric paths)",
+    "Fixed NaN timestamp skew bypass and FitConfig NaN validation via F00 int64/finite validators",
+    "Documented legacy DepthEngine CUDA FP16/FP32 mismatch and deferred GPU verification"
+  ]
+}

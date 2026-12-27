@@ -1,0 +1,15 @@
+﻿# AETHER ADAS - Core CPU & Baseline Regression Profile
+# Excludes PyTorch/CUDA/Ultralytics/Transformers/CARLA (isolated inference/sim profiles).
+# Uses desktop opencv-python ONLY (never mix with opencv-python-headless).
+numpy>=2.2.0,<2.4
+scipy>=1.15.0,<1.18
+opencv-python>=4.11.0,<5
+pydantic>=2.10.0,<3
+fastapi>=0.115.0,<1
+uvicorn>=0.32.0,<1
+websockets>=14.0,<17
+python-multipart>=0.0.18,<1
+httpx>=0.27.0,<1
+pytest>=8.3.0,<10
+jsonschema>=4.23.0,<5
+hypothesis>=6.120.0,<7

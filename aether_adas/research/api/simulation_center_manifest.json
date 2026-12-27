@@ -1,0 +1,8 @@
+{
+  "module_id": "I00-M05-SIMCENTER",
+  "version": "0.4.0-preview",
+  "dependencies": ["F00", "M01", "M02", "M03", "M05", "M07", "M08", "M09", "M10", "M11", "M14", "M15", "M16", "navigation", "CARLA 0.9.16 optional"],
+  "contracts": {"input": "strict Experiment JSON, local CARLA frame-keyed RGB or explicitly synthetic observations", "output": "run status, same-frame camera/depth/BEV previews, SLAM pose and trajectory, independent pose metrics, optional experimental CARLA control logs", "time": "F00 int64 acquisition nanoseconds, serialized as decimal string", "coordinates": "F00 FLU and optical RDF; explicit actor-origin frame caveat", "safety": "loopback-only; dedicated simulator; no physical control; pilot explicitly opted in; fixed <=1 m/s target"},
+  "implementation_status": {"dashboard": "implemented", "fixture_runtime": "implemented", "carla_connection_and_capture": "implemented_unverified_on_real_simulator", "closed_loop_pilot": "experimental_unverified_on_real_simulator", "map_import": "implemented_unverified", "full_traffic_navigation": "outstanding"},
+  "validation_status": {"fixture": "E1", "CARLA": "blocked_client_and_server_missing", "90_percent_CARLA_gate": "not_measured", "road_safety": "not_established"}
+}

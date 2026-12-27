@@ -1,0 +1,25 @@
+{
+  "module_number": "M16",
+  "module_id": "M16_unified_scientific_benchmark_framework",
+  "name": "AETHER ADAS 2.0 Unified Scientific Benchmark Framework",
+  "version": "0.1.0",
+  "schema_version": "1.0",
+  "phase": "Phase 2 — Calibrated Perception Foundation & Unified Benchmarking",
+  "depends_on": ["F00"],
+  "evaluates": ["M07", "M14", "M08"],
+  "runtime": {
+    "python": ">=3.11",
+    "tested_python": "3.12.10",
+    "environment_profile": "core-cpu",
+    "gpu_required": false,
+    "torch_imported": false,
+    "implicit_downloads_allowed": false
+  },
+  "capabilities": {
+    "authoritative_trajectory_alignment_and_ate_rpe": "implemented_e1_verified",
+    "dataset_independent_replay_and_timestamp_matching": "implemented_e1_verified",
+    "perception_benchmarks_m07_m14_m08": "implemented_e1_verified",
+    "kitti_euroc_nuscenes_carla_adapter_interfaces": "interface_and_preflight_only_no_datasets_downloaded",
+    "real_world_dataset_validation": "not_run_synthetic_e1_only"
+  }
+}

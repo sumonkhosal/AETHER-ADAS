@@ -1,0 +1,66 @@
+{
+  "module_id": "I00_HYBRID_INTEGRATION",
+  "version": "0.3.0-experimental",
+  "architecture": "F00/M07/M08/M14 shared contracts; explicit camera_rig frame, not vehicle rear axle",
+  "dependencies": [
+    "F00",
+    "M01_multicam_slam",
+    "M02_box_baseline",
+    "M07",
+    "M08",
+    "M09",
+    "M14",
+    "M15_rule_backend",
+    "M05_record_replay",
+    "M16_evaluation"
+  ],
+  "inputs": {
+    "seq": "strictly increasing Python int",
+    "stamp_ns": "canonical run-local signed int64 nanoseconds, increasing",
+    "images": "synchronized calibrated rectified BGR uint8 frames keyed by four rig camera IDs; missing cameras explicit",
+    "configuration": "local approved checkpoint hashes, camera rig geometry"
+  },
+  "outputs": {
+    "envelopes": "sensor, detection, dynamic mask, depth, transform, BEV",
+    "health": "F00 diagnostic state",
+    "advisory": "rule-based, read-only",
+    "risk": "UNAVAILABLE until calibrated tracks and covariance exist"
+  },
+  "implemented": [
+    "native tensor-only YOLOv8n",
+    "Depth Anything V2 Small relative inference",
+    "semantic feature masking",
+    "stereo anchoring",
+    "joint rig pose",
+    "sparse mapping",
+    "local bundle adjustment",
+    "loop closure",
+    "relocalization",
+    "classical BEV",
+    "recorded experiment dashboard"
+  ],
+  "validation": {
+    "neural_smoke": "five owner-supplied road-video frames, no labels",
+    "synthetic_pose": "baseline historic nominal pass / dynamic fail; opt-in background profile dynamic 81/81; no CARLA validation",
+    "scientifically_validated": false,
+    "live_CARLA": "blocked: missing simulator client/runtime",
+    "CARLA_90_percent_gate": false
+  },
+  "not_integrated": [
+    "M04 motion prediction",
+    "M06 calibrated risk",
+    "M12 minimum-risk manoeuvres",
+    "M13 full ego sensor fusion",
+    "M17 3D object tracking and fusion",
+    "M15 neural VLM",
+    "learned BEV",
+    "DROID-SLAM/DPVO"
+  ],
+  "safety": "observation only; no physical actuator interfaces",
+  "optional_extensions": [
+    "M01 background-priority ablation",
+    "M17/M04 per-view nominal surface tracks and forecasts (unvalidated)",
+    "standalone M13 planar and M06 conditional fixtures",
+    "simulation-only route follower (analytical fixtures)"
+  ]
+}

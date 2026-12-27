@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "frozen_before_execution": true,
+  "policy": "Pre-registered mathematical acceptance tolerances for F00 Gate 1 verification. Never relax retrospectively merely to pass failing tests.",
+  "tolerances": {
+    "se3_algebra_max_abs": 1e-9,
+    "quaternion_roundtrip_max_abs": 1e-12,
+    "pixel_projection_roundtrip_px": 1e-6,
+    "bev_cell_center_roundtrip_m": 1e-12,
+    "carla_pose_roundtrip_max_abs": 1e-9,
+    "carla_omega_kinematic_fd_max_abs": 1e-6,
+    "jacobian_finite_diff_max_abs": 1e-6,
+    "covariance_symmetry_max_abs": 1e-12,
+    "ci_consistency_eigenvalue_floor": -1e-9,
+    "monte_carlo_relative_frobenius_max": 0.025
+  },
+  "monte_carlo_protocol": {
+    "seed": 20261208,
+    "num_samples": 50000,
+    "linear_regime_trans_std_m": 0.001,
+    "linear_regime_rot_std_rad": 0.002,
+    "finite_diff_step": 1e-6
+  }
+}

@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aether-adas"
+version = "1.0.0"
+description = "Monocular AD/ADAS perception studio, multi-camera SLAM, and simulation center"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Sumon Khosal"}]
+dependencies = [
+    "numpy>=2.2,<2.4",
+    "scipy>=1.15,<1.18",
+    "opencv-python>=4.11,<5",
+    "pydantic>=2.10,<3",
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.32,<1",
+    "websockets>=14.0,<17",
+    "python-multipart>=0.0.18,<1",
+    "httpx>=0.27,<1",
+    "jsonschema>=4.23,<5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3,<10",
+    "hypothesis>=6.120,<7",
+    "pillow>=10.0",
+]
+desktop = [
+    "torch>=2.5",
+    "torchvision>=0.20",
+    "ultralytics>=8.3",
+    "safetensors>=0.7,<1",
+    "pywebview>=5.0",
+    "matplotlib>=3.8",
+    "pillow>=10.0",
+    "tqdm>=4.66",
+]
+hybrid = [
+    "torch>=2.5",
+    "torchvision>=0.20",
+    "safetensors>=0.7,<1",
+]
+carla = [
+    "carla==0.9.16",
+]
+
+[project.scripts]
+aether-studio = "desktop_app:main"
+aether-simcenter = "aether_adas.research.api.simulation_center:main"
+
+[tool.setuptools.packages.find]
+include = ["aether_adas*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

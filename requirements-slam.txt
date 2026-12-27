@@ -1,0 +1,5 @@
+# CPU-only, tested Linux versions. Install ONE OpenCV wheel, not both desktop and headless.
+numpy==2.3.5
+scipy==1.17.0
+opencv-python==4.13.0.92
+pytest==9.0.2

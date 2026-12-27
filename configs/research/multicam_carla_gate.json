@@ -1,0 +1,9 @@
+{
+  "minimum_success_rate": 0.9,
+  "max_frame_position_error_m": 1.0,
+  "max_frame_rotation_error_deg": 3.0,
+  "minimum_frames": 300,
+  "minimum_travel_m": 50.0,
+  "note": "Proposed initial CARLA engineering gate, online poses scored at original timestamps with only initial truth origin normalization. All frames included. Not safety validation or a route completion score.",
+  "minimum_dual_pair_frame_fraction": 0.8
+}

@@ -1,0 +1,25 @@
+{
+  "module_number": "M07",
+  "module_id": "M07_multi_camera_calibration",
+  "name": "AETHER ADAS 2.0 Multi-Camera Calibration & Rig Registry",
+  "version": "0.2.0",
+  "schema_version": "1.0",
+  "phase": "Phase 2 — Calibrated Perception Foundation",
+  "reconciled_from": "03_Extracted_Modules/AETHER_07_Calibration_Final_Handover_v0.1.1",
+  "depends_on": ["F00"],
+  "runtime": {
+    "python": ">=3.11",
+    "tested_python": "3.12.10",
+    "environment_profile": "core-cpu",
+    "gpu_required": false,
+    "torch_imported": false,
+    "opencv_policy": "uses existing opencv-python wheel in core-cpu; never installs opencv-python-headless"
+  },
+  "reconciled_defects": [
+    "Explicit reference_frame verification before T_cam_ref -> T_ref_cam inversion; never assumes ref == base_link without T_base_ref",
+    "Exact F00 inverse_rodrigues_to_left_se3_covariance retaining raw fit rvec (prevents ||rvec||>pi J_r corruption)",
+    "Canonical F00 Calibration JSON schema I/O replacing experimental_unvalidated-only load()",
+    "Exact int64 nanosecond clock offset regression preventing float64 epoch truncation",
+    "Strict Z==0 planarity, view diversity, cheirality-safe LM, equilibrated SVD condition gating, and 50-iter ray undistortion"
+  ]
+}

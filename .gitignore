@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+/build/
+/dist/
+.venv/
+.venv-carla/
+
+# Tests & caches
+.pytest_cache/
+.hypothesis/
+.coverage
+htmlcov/
+
+# Frontend build deps
+frontend/node_modules/
+
+# Local runtime outputs & recordings
+output/
+runs/
+Simulation_Runs/
+Laptop_Data/
+*.log
+*.sqlite3
+
+# Pretrained third-party model weights (download separately; see models/README.md)
+models/*.pth
+models/*.pt
+models/*.safetensors
+models/*.onnx
+models/*.bin
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

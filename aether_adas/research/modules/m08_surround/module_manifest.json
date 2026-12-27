@@ -1,0 +1,34 @@
+{
+  "module_number": "M08",
+  "module_id": "M08_surround_stitching_and_bev",
+  "name": "AETHER ADAS 2.0 Multi-Camera Stitching & Height-Aware Metric BEV",
+  "version": "0.2.0",
+  "schema_version": "1.0",
+  "phase": "Phase 2 — Calibrated Perception Foundation",
+  "reconciled_from": "03_Extracted_Modules/AETHER_ADAS_2.0_Module_08_Final_Handover_v0.1.1",
+  "depends_on": ["F00", "M07", "M14"],
+  "runtime": {
+    "python": ">=3.11",
+    "tested_python": "3.12.10",
+    "environment_profile": "core-cpu",
+    "gpu_required": false,
+    "torch_imported": false,
+    "implicit_downloads_allowed": false
+  },
+  "backends": {
+    "m08_cpu_panorama": "operational_visual_display_only",
+    "m08_cpu_ground_ipm": "operational_conditional_ground_plane",
+    "m08_cpu_metric_bev": "operational_depth_assisted_height_aware_flu_bev",
+    "m08_bevformer": "future_capability_preserved_not_installed_not_executed",
+    "m08_bevfusion": "future_capability_preserved_not_installed_not_executed",
+    "m08_hybrid_learned_bev": "future_capability_preserved_not_installed_not_executed"
+  },
+  "reconciled_defects": [
+    "Corrected Grid.normal under FLU from col x row = [0,0,-1] to explicit upward [0,0,+1]",
+    "Replaced inverted (x_min, x_max] grid boundaries and +1-cell grid-line shift with F00 BevGridSpec [x_min, x_max) x [y_min, y_max)",
+    "Enforced right-handed panorama basis det([right, forward, up]) == +1 preventing mirrored panoramas",
+    "Enforced strict F00 MetricValidityGate, int64 ns causal sync, and K[0,1]/K[1,0] zero-skew validation",
+    "Separated VISUAL_PANORAMA, GROUND_PLANE_IPM, METRIC_SPATIAL_BEV, OCCUPANCY_EVIDENCE, and VALIDATED_OCCUPANCY",
+    "Never classifies unobserved/occluded cells as FREE; applies correlation-damped evidence aggregation across shared sources"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "module_id": "M07_multi_camera_calibration",
+  "backend_name": "m07_cpu_calibration",
+  "min_intrinsic_views": 5,
+  "max_reprojection_rmse_px": 1.5,
+  "max_jacobian_condition_number": 1000000.0,
+  "max_translation_std_m": 0.05,
+  "max_rotation_std_deg": 1.0,
+  "max_clock_drift_ppm": 10000.0,
+  "require_explicit_base_ref_for_non_base_reference": true,
+  "use_f00_inverse_rodrigues_covariance": true
+}

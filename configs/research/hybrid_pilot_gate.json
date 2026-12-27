@@ -1,0 +1,26 @@
+{
+  "schema": "aether.hybrid.pilot.v1",
+  "evidence": "E1_synthetic_not_CARLA",
+  "nominal": {
+    "frames": 33,
+    "seed": 21,
+    "condition": "clear",
+    "minimum_frame_success": 0.9,
+    "maximum_frame_translation_error_m": 0.5,
+    "maximum_frame_rotation_error_deg": 3.0,
+    "minimum_loops": 1,
+    "maximum_unaligned_translation_rmse_m": 0.2,
+    "maximum_rotation_rmse_deg": 3.0
+  },
+  "stress": {
+    "frames": 81,
+    "seed": 81,
+    "condition": "moving_object",
+    "minimum_frame_success": 0.9,
+    "maximum_frame_translation_error_m": 0.5,
+    "maximum_frame_rotation_error_deg": 3.0,
+    "minimum_loops": 1
+  },
+  "minimum_bev_unknown_invariant_violations": 0,
+  "notes": "Use prior frozen stress criteria. No thresholds adjusted after outcomes. This pilot is not a held-out CARLA scenario matrix."
+}

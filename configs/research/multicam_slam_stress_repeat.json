@@ -1,0 +1,22 @@
+{
+  "frames": 81,
+  "cases": [
+    {
+      "seed": 180,
+      "condition": "turning"
+    },
+    {
+      "seed": 181,
+      "condition": "moving_object"
+    },
+    {
+      "seed": 182,
+      "condition": "turning_dropout"
+    }
+  ],
+  "minimum_success_frame_fraction": 0.9,
+  "maximum_frame_translation_error_m": 0.5,
+  "maximum_frame_rotation_error_deg": 3.0,
+  "minimum_loops": 1,
+  "note": "Predeclared independent synthetic stress test; 12.57 m analytic loop, no CARLA. Different seeds, same scene family."
+}

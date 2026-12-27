@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "allow_implicit_downloads": false,
+  "models": [
+    {
+      "model_id": "legacy_depth_anything_v2_vits",
+      "version": "v2-small-bundled-v1",
+      "backend": "depth_anything_v2_local",
+      "source": "Bundled in original_repository archive (models/depth_anything_v2_vits.pth)",
+      "license": "Apache-2.0 (ViT-Small weights; upstream commit provenance unverified locally)",
+      "sha256": "715fade13be8f229f8a70cc02066f656f2423a59effd0579197bbf57860e1378",
+      "expected_format": "pytorch_weights_only",
+      "capabilities": ["relative_inverse_depth_only"],
+      "min_ram_mb": 1024,
+      "min_vram_mb": 512,
+      "requires_gpu": false,
+      "validation_status": "UNVALIDATED",
+      "approved": false,
+      "local_relative_path": "models/depth_anything_v2_vits.pth",
+      "notes": "Relative inverse depth only; NEVER valid as metric depth. Checksum verified for byte integrity only; unapproved for research metric pipelines."
+    },
+    {
+      "model_id": "legacy_yolov8n_coco",
+      "version": "yolov8n-bundled-v1",
+      "backend": "ultralytics_yolo",
+      "source": "Bundled in original_repository archive (models/yolov8n.pt)",
+      "license": "AGPL-3.0 (Ultralytics copyleft; commercial license required for non-AGPL redistribution)",
+      "sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+      "expected_format": "legacy_pt_restricted",
+      "capabilities": ["2d_coco80_detection"],
+      "min_ram_mb": 1024,
+      "min_vram_mb": 512,
+      "requires_gpu": false,
+      "validation_status": "UNVALIDATED",
+      "approved": false,
+      "local_relative_path": "models/yolov8n.pt",
+      "notes": "Restricted legacy .pt format (pickle deserialization risk + AGPL-3.0 license review pending ADR-R003). Blocked in F00 research core."
+    }
+  ]
+}
